@@ -6,6 +6,8 @@ import java.util.List;
 
 public class ItemDAO {
 
+
+
     public void addItem(Item item) {
         String sql = "INSERT INTO item (id, name, price) VALUES (?, ?, ?)";
 
@@ -80,4 +82,6 @@ public class ItemDAO {
             e.printStackTrace();
         }
     }
+
+    public void AddNewColumn(){};
 }

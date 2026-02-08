@@ -31,7 +31,7 @@ public class Order {
 
     public void displayOrder() {
         System.out.println("Order ID: " + orderId);
-        customer.displayCustomer();
+        System.out.println(customer);
         item.displayItem();
         System.out.println("Quantity: " + quantity + ", Total: $" + calculateTotalPrice());
     }

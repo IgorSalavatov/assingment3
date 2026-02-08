@@ -3,106 +3,54 @@ package org.example;
 import java.util.Scanner;
 
 public class Main {
-
     public static void main(String[] args) {
 
-
-        if (DBConnection.getConnection() != null) {
-            System.out.println("DB connected!");
-        } else {
+        if (DBConnection.getConnection() == null) {
             System.out.println("DB connection failed");
             return;
         }
-        ItemDAO itemDAO = new ItemDAO();
 
-        itemDAO.addItem(new Item(10, "Phone", 800));
+        System.out.println("DB connected!");
 
-        itemDAO.getAllItems().forEach(i ->
-                System.out.println(i.getName() + " " + i.getPrice())
-        );
+        CustomerDAO dao = new CustomerDAO();
 
-        itemDAO.updatePrice(10, 750);
+        dao.createTable();
 
-        itemDAO.deleteItem(10);
+        Scanner sc = new Scanner(System.in);
 
-        Scanner scanner = new Scanner(System.in);
-        ShopManager manager = new ShopManager();
+        System.out.print("ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
 
-        Customer c1 = new Customer(1, "Igor Salavatov", "Igorsalavatov4@gmail.com");
-        Customer c2 = new Customer(2, "Anna Smith", "anna@example.com");
+        System.out.print("Name: ");
+        String name = sc.nextLine();
 
-        Item i1 = new Item(1, "Laptop", 1200.0);
-        Item i2 = new Item(2, "Mouse", 25.5);
-        Item i3 = new Item(3, "Keyboard", 45.0);
+        System.out.print("Email: ");
+        String email = sc.nextLine();
 
-        Order o1 = new Order(101, c1, i1, 2);
-        Order o2 = new Order(102, c2, i2, 3);
+        System.out.print("City: ");
+        String city = sc.nextLine();
 
-        manager.addCustomer(c1);
-        manager.addCustomer(c2);
-        manager.addItem(i1);
-        manager.addItem(i2);
-        manager.addItem(i3);
-        manager.addOrder(o1);
-        manager.addOrder(o2);
+        Customer customer = new Customer(id, name, email, city);
+        dao.addCustomer(customer);
+
+        System.out.println("\nCustomers from DB:");
+        dao.getAllCustomers().forEach(System.out::println);
 
 
-        while (true) {
-            System.out.println("\n=== MENU ===");
-            System.out.println("1. Show all");
-            System.out.println("2. Filter items by price");
-            System.out.println("3. Find customer");
-            System.out.println("4. Sort items by price");
-            System.out.println("5. Test equals/hashCode");
-            System.out.println("6. Exit");
-            System.out.print("Choice: ");
+        System.out.print("\nOld city: ");
+        String oldCity = sc.nextLine();
 
-            int choice = scanner.nextInt();
+        System.out.print("New city: ");
+        String newCity = sc.nextLine();
 
-            switch (choice) {
-                case 1:
-                    manager.showAll();
-                    break;
+        dao.updateCity(oldCity, newCity);
 
-                case 2:
-                    System.out.print("Min price: ");
-                    double min = scanner.nextDouble();
-                    manager.filterByMinPrice(min)
-                            .forEach(Item::displayItem);
-                    break;
+        System.out.print("\nDelete customer by ID: ");
+        int deleteId = sc.nextInt();
 
-                case 3:
-                    System.out.print("Customer ID: ");
-                    int id = scanner.nextInt();
-                    Customer found = manager.findCustomerById(id);
-                    if (found != null) found.displayCustomer();
-                    else System.out.println("Not found!");
-                    break;
+        dao.deleteCustomer(deleteId);
 
-                case 4:
-                    manager.sortItemsByPrice()
-                            .forEach(i ->
-                                    System.out.println(i.getName() + " - $" + i.getPrice())
-                            );
-                    break;
-
-                case 5:
-                    Customer t1 = new Customer(100, "Test", "test@test.com");
-                    Customer t2 = new Customer(100, "Test", "test@test.com");
-                    System.out.println("Equals: " + t1.equals(t2));
-                    System.out.println("HashCodes: " + t1.hashCode() + " / " + t2.hashCode());
-                    break;
-
-                case 6:
-                    scanner.close();
-                    System.out.println("Exit");
-                    return;
-
-                default:
-                    System.out.println("Invalid choice!");
-            }
-        }
+        sc.close();
     }
-
-
 }

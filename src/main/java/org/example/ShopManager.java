@@ -49,7 +49,8 @@ public class ShopManager {
 
     public void showAll() {
         System.out.println("\n=== CUSTOMERS ===");
-        for (Customer c : customers) c.displayCustomer();
+        for (Customer c : customers) System.out.println(c);
+
 
         System.out.println("\n=== ITEMS ===");
         for (Item i : items) i.displayItem();
